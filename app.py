@@ -16,9 +16,6 @@ SCORE_TO_PROB = {
     9: 93
 }
 
-def calc_breath2_score(form):
-    score = 0
-
 def classify_risk(score):
     if score >= 6:
         return "high"
@@ -38,9 +35,8 @@ def calc_breath2_score(form):
         "cardiomegaly": 1,
         "lvh": 1,
     }.items():
-        # form.get(fld) は "1", "2" などの文字列なので、存在チェックして int で加算
         if fld in form:
-            score += int(form.get(fld))
+            score += pts
     return score
 
 
@@ -55,6 +51,10 @@ def index():
 
         if risk == "high":
             msg = "HFpEFの可能性 高"
+        elif risk == "intermediate":
+            msg = "HFpEFの可能性 中"
+        else:
+            msg = "HFpEFの可能性 低"
 
     return render_template(
         "index.html",
